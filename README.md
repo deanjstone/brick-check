@@ -31,3 +31,7 @@ bash scripts/check.sh
 ```
 
 Status: scaffold only, no tooling yet.
+
+## Licence
+
+GPL-3.0. See `LICENSE`.
