@@ -1,0 +1,7 @@
+.env
+photos/
+inventories/
+*.jpg
+*.jpeg
+*.png
+*.heic
