@@ -21,3 +21,15 @@ so it cannot be copied. Other licences (AGPL, proprietary) are ideas only.
 2. Add a row: repo, what it is, licence, and how it may be used.
 3. GPL-3.0 or permissive licence (MIT, Apache-2.0, BSD): code may be reused with attribution and the licence notice kept.
 4. AGPL, proprietary or no licence: ideas only.
+
+## Survey (2026-12-21)
+
+Read the three GPL-3.0 repos for anything worth copying. Nothing copied.
+
+| Repo | Finding | Copied? |
+| --- | --- | --- |
+| brickstore | Documents the BrickLink inventory XML shape: `<INVENTORY><ITEM>` with `ITEMTYPE`, `ITEMID`, `COLOR`, `QTY` (wanted lists use `MINQTY`). `QTY` can contain thousands commas, so strip them before parsing. A file format is a fact, not code. | No. A small parser of our own is simpler than lifting a Qt/C++ importer. |
+| lego-pieces | 22-line scraper of the BrickLink catalog inventory page, sent with a browser user agent. It merges rows by part name, which drops the colour, so it would hide missing parts of the same shape in another colour. | No. Wrong grouping for our use. |
+| PieceAnalyzer | Loads parts lists from Rebrickable CSV dumps (`inventories`, `inventory_parts`, `colors`) instead of scraping. A possible fallback source if BrickLink blocks the fetch. | No. PHP and Symfony. Check Rebrickable's terms before using its data. |
+
+Conclusion: our inventory step is to read a BrickLink XML export (or the catalog page) into part, colour and quantity, keyed on both part and colour.
