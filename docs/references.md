@@ -55,3 +55,9 @@ Service notes, from each service's own pages:
 - Brickognize: no key. Terms grant the owner a licence to use uploaded images to train models. The `/predict/parts/` endpoints are marked legacy.
 - Rebrickable: free key, about 1 request a second. Its terms page was not readable, so verify before relying on it. Prefer the daily CSV download.
 - BrickLink API: registered sellers only, with caching limits.
+
+## Copied code
+
+| Repo | Licence | What was taken | Where |
+| --- | --- | --- | --- |
+| [NazarLysyi/brickscope](https://github.com/NazarLysyi/brickscope) at `3411dbb` | MIT | `segment.ts`, `geometry.ts`, `color.ts` and their tests, trimmed `options.ts` and `types.ts`, parts of `load.ts` and `index.ts`. HEIC, Brickognize and Rebrickable code left out. | `src/scan/`, notice in `THIRD_PARTY_NOTICES.md` |
