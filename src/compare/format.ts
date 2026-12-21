@@ -1,5 +1,7 @@
 import type { Report, ReportLine } from "./types.ts";
 
+const plural = (count: number, word: string): string => `${count} ${word}${count === 1 ? "" : "s"}`;
+
 const confidenceText = (line: ReportLine): string =>
   line.confidence === null ? "n/a" : line.confidence.toFixed(2);
 
@@ -14,9 +16,9 @@ export function formatReport(report: Report): string {
 
   out.push(
     `Validated pieces: ${totals.validatedPieces} of ${totals.requiredPieces}`,
-    `Missing pieces: ${totals.missingPieces} (${totals.missingLines} lines)`,
-    `Unsure pieces: ${totals.unsurePieces} (${totals.unsureLines} lines)`,
-    `Can't tell: about ${totals.cantTellPieces} pieces in ${report.cantTell.length} regions`,
+    `Missing pieces: ${totals.missingPieces} (${plural(totals.missingLines, "line")})`,
+    `Unsure pieces: ${totals.unsurePieces} (${plural(totals.unsureLines, "line")})`,
+    `Can't tell: about ${plural(totals.cantTellPieces, "piece")} in ${plural(report.cantTell.length, "region")}`,
     "",
   );
 
