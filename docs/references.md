@@ -33,3 +33,25 @@ Read the three GPL-3.0 repos for anything worth copying. Nothing copied.
 | PieceAnalyzer | Loads parts lists from Rebrickable CSV dumps (`inventories`, `inventory_parts`, `colors`) instead of scraping. A possible fallback source if BrickLink blocks the fetch. | No. PHP and Symfony. Check Rebrickable's terms before using its data. |
 
 Conclusion: our inventory step is to read a BrickLink XML export (or the catalog page) into part, colour and quantity, keyed on both part and colour.
+
+## Survey 2 (2026-12-21)
+
+Licences checked with `gh api`. Only brickscope is worth copying from.
+
+| Repo | Licence | Verdict | Note |
+| --- | --- | --- | --- |
+| [NazarLysyi/brickscope](https://github.com/NazarLysyi/brickscope) | MIT | Copy selected files, keep its MIT notice | TypeScript. `src/core/scan/segment.ts` finds parts on a plain background without a model. `scan/geometry.ts` and `scan/color.ts` are small helpers. `brickognize/client.ts` and `rebrickable/*` are API clients. It never compares photos to a parts list, so that step is ours. |
+| [Kornhaas/Brick_Manager](https://github.com/Kornhaas/Brick_Manager) | MIT | Idea | Missing-parts data model keyed on part, colour and spare flag. BrickLink to Rebrickable ID mapping via `external_ids`. |
+| [jncraton/bricki](https://github.com/jncraton/bricki) | MIT | Idea | Old-to-new part number replacements. Without a mapping, the same mould under another ID shows up as a false "missing" line. |
+| [BrickBytes/bricklink_api](https://github.com/BrickBytes/bricklink_api) | MIT | Idea | BrickLink Store API `subsets` call returns a set's inventory. Needs a registered seller account. |
+| [ryantheengineer/lego-sorting](https://github.com/ryantheengineer/lego-sorting) | GPL-3.0 | Idea | Webcam to Brickognize to CSV. Brickscope does it better. |
+| [adner/LEGO_inventory](https://github.com/adner/LEGO_inventory) | none | Ignore | Names a set from a box photo. No parts list. |
+| [thapaliyabishal/lego-detector](https://github.com/thapaliyabishal/lego-detector) | none | Ignore | One brick per image, hardcoded part dictionary. |
+
+Not read: Spongeloaf/the-shape-sifter and FrogCosmonaut/bricklink_py (AGPL-3.0, ideas only), mreutegg/lego-sorter (Apache-2.0, dated 2018).
+
+Service notes, from each service's own pages:
+
+- Brickognize: no key. Terms grant the owner a licence to use uploaded images to train models. The `/predict/parts/` endpoints are marked legacy.
+- Rebrickable: free key, about 1 request a second. Its terms page was not readable, so verify before relying on it. Prefer the daily CSV download.
+- BrickLink API: registered sellers only, with caching limits.
