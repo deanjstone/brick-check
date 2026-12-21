@@ -5,3 +5,5 @@ inventories/
 *.jpeg
 *.png
 *.heic
+node_modules/
+coverage/
